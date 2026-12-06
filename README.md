@@ -1,5 +1,24 @@
 # Certificate Expiry Calendar
 
+Review certificate renewals with your PKI team. Status 1 means a migration review is due or a plan is missing.
+
+## Use in CI or automation
+
+From the repository root, run the bundled example:
+
+```sh
+python3 pqc_review.py examples/certificates.csv examples/pqc-plans.csv --as-of 2028-02-28
+```
+
+Flags in the returned JSON:
+
+```text
+payroll-proxy: review_window_open
+signing-service: missing_plan
+```
+
+## Usage details
+
 Produce an upcoming renewal report from an existing CSV inventory. Use it for internal certificates, disconnected devices or services whose renewal dates are tracked manually. Python 3.9+ is sufficient.
 
     python3 tool.py certificates.csv --days 30
